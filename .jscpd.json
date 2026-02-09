@@ -1,0 +1,34 @@
+{
+  "$schema": "https://www.schemastore.org/jscpd.json",
+  "threshold": 10,
+  "reporters": [
+    "console"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "**/src/db/**",
+    "**/.idea/**",
+    "**/.github/**",
+    "**/dist/**",
+    "**/.wrangler/**",
+    "**/migrations/**",
+    "**/*.min.js",
+    "**/*.map",
+    "**/__snapshots__/**"
+  ],
+  "minLines": 10,
+  "minTokens": 125,
+  "maxLines": 1000,
+  "maxSize": "100kb",
+  "mode": "strict",
+  "format": [
+    "typescript",
+    "javascript",
+    "json"
+  ],
+  "absolute": false,
+  "noSymlinks": true,
+  "silent": false,
+  "ignoreCase": false,
+  "blame": true
+}

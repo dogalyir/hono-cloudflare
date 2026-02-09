@@ -1,0 +1,144 @@
+{
+  "$schema": "node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "import", "node", "promise", "unicorn"],
+  "ignorePatterns": [
+    "dist",
+    ".wrangler",
+    "worker-configuration.d.ts",
+    "src/db/migrations/**",
+    "drizzle.config.ts"
+  ],
+  "env": {
+    "browser": false,
+    "node": true,
+    "es2021": true
+  },
+  "settings": {
+    "import/resolver": {
+      "typescript": {
+        "project": "./tsconfig.json"
+      }
+    }
+  },
+  "rules": {
+    // ============ TYPESCRIPT - TIPADO FUERTE ============
+    "typescript/no-explicit-any": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/no-unsafe-enum-comparison": "error",
+    "typescript/consistent-generic-constructors": "error",
+    "typescript/consistent-type-definitions": ["error", "interface"],
+    "typescript/no-inferrable-types": "error",
+    "typescript/restrict-plus-operands": "error",
+    // ============ SEGURIDAD DE TIPOS - ANY Y UNSAFE ============
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-unary-minus": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-confusing-void-expression": "error",
+    "typescript/no-mixed-enums": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/prefer-literal-enum-member": "error",
+    "typescript/prefer-reduce-type-parameter": "error",
+    "typescript/strict-boolean-expressions": "warn",
+    // ============ EVITAR NULL ASSERTION Y TIPADO INSEGURO ============
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-non-null-asserted-optional-chain": "error",
+    "typescript/no-non-null-asserted-nullish-coalescing": "error",
+    "no-unsafe-optional-chaining": "error",
+    // ============ EVITAR TYPE CASTING INSEGURO (as) ============
+    "typescript/consistent-type-assertions": [
+      "error",
+      {
+        "assertionStyle": "never",
+        "objectLiteralTypeAssertions": "never"
+      }
+    ],
+    // ============ PROMESAS Y ASYNC ============
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/return-await": "error",
+    "typescript/await-thenable": "error",
+    // ============ ERRORES COMUNES EN JAVASCRIPT ============
+    "no-alert": "error",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["error", "warn"]
+      }
+    ],
+    "no-const-assign": "error",
+    "no-dupe-class-members": "error",
+    "no-dupe-keys": "error",
+    "no-func-assign": "error",
+    "no-import-assign": "error",
+    "no-obj-calls": "error",
+    "no-prototype-builtins": "error",
+    "no-self-assign": "error",
+    "no-self-compare": "error",
+    "no-setter-return": "error",
+    "no-sparse-arrays": "error",
+    "no-unsafe-negation": "error",
+    "getter-return": "error",
+    "no-unsafe-finally": "error",
+    "no-compare-neg-zero": "error",
+    "no-duplicate-case": "error",
+    "no-extra-boolean-cast": "error",
+    "no-unexpected-multiline": "error",
+    // ============ FLUJO DE CONTROL ============
+    "block-scoped-var": "error",
+    "no-fallthrough": "error",
+    "no-return-assign": "error",
+    // ============ VALIDACIÓN DE TIPOS Y OPERACIONES ============
+    "eqeqeq": ["error", "always"],
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-template": "error",
+    "no-unneeded-ternary": "error",
+    "no-nested-ternary": "error",
+    // ============ SEGURIDAD E INTEGRIDAD DEL CÓDIGO ============
+    "no-extend-native": "error",
+    "no-label-var": "error",
+    // ============ PROHIBIR IMPORTS RELATIVOS - USAR SOLO @/ ============
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": ["../*", "./*"]
+      }
+    ],
+    // ============ IMPORT ORGANIZATION ============
+    "import/no-default-export": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/namespace": "error",
+    "import/no-dynamic-require": "error",
+    // ============ UNICORN - BEST PRACTICES MODERNAS ============
+    "unicorn/prefer-array-flat": "error",
+    "unicorn/prefer-at": "error",
+    "unicorn/prefer-optional-catch-binding": "error",
+    "unicorn/prefer-set-size": "error",
+    "unicorn/consistent-empty-array-spread": "error",
+    "unicorn/prefer-native-coercion-functions": "error",
+    "unicorn/explicit-length-check": "error",
+    "unicorn/prefer-add-event-listener": "error",
+    "unicorn/prefer-top-level-await": "error",
+    // ============ ESTILO Y MANTENIBILIDAD ============
+    "operator-assignment": "error",
+    "prefer-promise-reject-errors": "error",
+    "max-nested-callbacks": "warn",
+    "prefer-exponentiation-operator": "error",
+    // ============ OXC RULES - OPTIMIZACIONES ============
+    "oxc/approx-constant": "warn"
+  },
+  // ============ OVERRIDES - REGLAS ESPECÍFICAS POR ARCHIVO ============
+  "overrides": [
+    {
+      // Cloudflare Workers requiere export default para el entrypoint
+      "files": ["src/index.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    }
+  ]
+}
